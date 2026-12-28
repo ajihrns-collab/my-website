@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Karya — Landing Page</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1080px);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.25rem;
+      padding-block: 0.5rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+    }
+
+    section {
+      padding-block: 4.5rem;
+      scroll-margin-top: 4.25rem;
+    }
+
+    .section-alt {
+      background-color: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .section-heading {
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero {
+      padding-block: 5.5rem 5rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin: 0 auto 1rem;
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.075rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+    }
+
+    .card-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: #eff6ff;
+      border-radius: 0.5rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.125rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-copy h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .about-copy p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .about-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .about-list li {
+      padding: 1rem 1.25rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+    }
+
+    .about-list strong {
+      display: block;
+      margin-bottom: 0.15rem;
+      color: var(--text);
+    }
+
+    .about-list span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-card {
+      max-width: 600px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-note {
+      margin: 0.85rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 1.5rem;
+      background-color: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-inner a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-inner a:hover,
+    .footer-inner a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 0.85rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      section {
+        padding-block: 3.25rem;
+      }
+
+      .hero {
+        padding-block: 3.75rem 3.5rem;
+      }
+
+      .features-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#beranda">Studio<span>Karya</span></a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="container">
+        <span class="hero-badge">Solusi Digital Sederhana</span>
+        <h1>Bangun Kehadiran Online yang Bersih, Cepat, dan Profesional</h1>
+        <p>
+          Template landing page ringan dalam satu file HTML. Mudah disesuaikan untuk profil usaha,
+          produk digital, maupun portofolio pribadi tanpa perlu pengaturan yang rumit.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#kontak">Hubungi Kami</a>
+          <a class="btn btn-secondary" href="#fitur">Lihat Fitur</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur" class="section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Fitur Utama</h2>
+          <p>Dirancang ringkas agar pengunjung langsung memahami nilai yang Anda tawarkan.</p>
+        </div>
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-number" aria-hidden="true">01</div>
+            <h3>Cepat &amp; Ringan</h3>
+            <p>
+              Hanya satu file HTML tanpa library atau aset eksternal, sehingga terbuka instan di
+              berbagai perangkat dan koneksi.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-number" aria-hidden="true">02</div>
+            <h3>Tampilan Responsif</h3>
+            <p>
+              Tata letak otomatis menyesuaikan ukuran layar, tetap rapi dan nyaman dibaca di
+              komputer, tablet, maupun ponsel.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-number" aria-hidden="true">03</div>
+            <h3>Mudah Disesuaikan</h3>
+            <p>
+              Teks, warna, dan bagian konten disusun jelas dengan struktur semantik yang mudah
+              diubah kapan saja.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2>Tentang Studio Karya</h2>
+          <p>
+            Kami percaya website yang efektif tidak harus rumit. Fokus pada pesan yang jelas,
+            navigasi yang mudah dipahami, dan tampilan yang nyaman dilihat adalah kunci untuk
+            membangun kepercayaan pengunjung sejak detik pertama.
+          </p>
+          <p>
+            Ganti paragraf ini dengan cerita singkat usaha, layanan unggulan, atau profil tim
+            Anda agar sesuai dengan kebutuhan proyek.
+          </p>
+        </div>
+        <ul class="about-list">
+          <li>
+            <strong>Struktur Semantik HTML5</strong>
+            <span>Mudah dibaca oleh browser, mesin pencari, dan pengembang.</span>
+          </li>
+          <li>
+            <strong>Tanpa Dependensi Eksternal</strong>
+            <span>Dapat dijalankan secara offline langsung dari penyimpanan lokal.</span>
+          </li>
+          <li>
+            <strong>Siap Dikembangkan</strong>
+            <span>Mudah ditambahkan gambar, tautan media sosial, atau integrasi backend.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="kontak" class="section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Hubungi Kami</h2>
+          <p>Isi formulir singkat di bawah ini untuk memulai diskusi atau menanyakan informasi.</p>
+        </div>
+        <div class="contact-card">
+          <form action="#" method="post">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input id="nama" name="nama" type="text" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="nama@contoh.com" required>
+            </div>
+            <div class="form-group">
+              <label for="pesan">Pesan</label>
+              <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Kirim Pesan</button>
+            <p class="form-note">
+              Catatan: Formulir ini menggunakan validasi bawaan HTML tanpa backend, sehingga belum
+              mengirim data ke server.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Studio Karya. Hak cipta dilindungi.</p>
+      <a href="#beranda">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
